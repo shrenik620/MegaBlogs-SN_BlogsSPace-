@@ -120,18 +120,14 @@ function Home() {
                                  hover:shadow-blue-500/25 hover:scale-105 
                                  transition-all duration-300 focus:outline-none 
                                  focus:ring-4 focus:ring-blue-500/50"
-                >
-                  Get Started
-                </button>
+                ></button>
                 <button
-                  className="px-8 py-4 bg-slate-700/50 border border-slate-600/50 
-                                 text-slate-200 font-semibold rounded-xl
-                                 hover:bg-slate-600/50 hover:border-blue-500/30 
+                  className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 
+                                 text-white font-semibold rounded-xl shadow-lg
+                                 hover:shadow-blue-500/25 hover:scale-105 
                                  transition-all duration-300 focus:outline-none 
-                                 focus:ring-4 focus:ring-slate-500/50"
-                >
-                  Learn More
-                </button>
+                                 focus:ring-4 focus:ring-blue-500/50"
+                ></button>
               </div>
             </div>
           </div>

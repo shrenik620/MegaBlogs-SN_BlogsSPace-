@@ -1,24 +1,22 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Button, Input, RTE, Select } from "..";
+import { Button, Input, Select } from ".."; // ⬅️ no RTE
 import appwriteService from "../../appwrite/config";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 export default function PostForm({ post }) {
-  const { register, handleSubmit, watch, setValue, control, getValues } =
-    useForm({
-      defaultValues: {
-        title: post?.title || "",
-        slug: post?.$id || "",
-        content: post?.content || "",
-        status: post?.status || "active",
-      },
-    });
+  const { register, handleSubmit, watch, setValue, getValues } = useForm({
+    defaultValues: {
+      title: post?.title || "",
+      slug: post?.$id || "",
+      content: post?.content || "",
+      status: post?.status || "active",
+    },
+  });
 
   const navigate = useNavigate();
   const userData = useSelector((state) => state.auth.userData);
-
   const [loading, setLoading] = useState(false);
 
   // Slug transformer
@@ -47,7 +45,7 @@ export default function PostForm({ post }) {
   const submit = async (data) => {
     setLoading(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000)); // uploading effect
+      await new Promise((resolve) => setTimeout(resolve, 1000));
 
       let fileId = post?.featuredImage || null;
 
@@ -62,14 +60,12 @@ export default function PostForm({ post }) {
       }
 
       if (post) {
-        // update
         const dbPost = await appwriteService.updatePost(post.$id, {
           ...data,
           featuredImage: fileId,
         });
         if (dbPost) navigate(`/post/${dbPost.$id}`);
       } else {
-        // create
         if (!fileId) {
           alert("Please upload a featured image");
           setLoading(false);
@@ -93,11 +89,11 @@ export default function PostForm({ post }) {
   return (
     <form
       onSubmit={handleSubmit(submit)}
-      className="flex flex-col md:flex-row md:space-x-6 w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8"
+      className="flex flex-col lg:flex-row lg:space-x-6 w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8"
       encType="multipart/form-data"
     >
       {/* Left column */}
-      <div className="w-full md:w-2/3 space-y-4">
+      <div className="w-full lg:w-2/3 space-y-4">
         <Input
           label="Title :"
           placeholder="Title"
@@ -114,16 +110,21 @@ export default function PostForm({ post }) {
               }),
           })}
         />
-        <RTE
-          label="Content :"
-          name="content"
-          control={control}
-          defaultValue={getValues("content")}
-        />
+
+        {/* Textarea with white bg + responsive styling */}
+        <div className="flex flex-col space-y-2">
+          <label className="text-sm font-semibold text-white">Content :</label>
+          <textarea
+            className="w-full h-60 p-3 text-black border border-gray-300 rounded-lg bg-white shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-y"
+            placeholder="Write your content here..."
+            defaultValue={getValues("content")}
+            {...register("content", { required: true })}
+          />
+        </div>
       </div>
 
       {/* Right column */}
-      <div className="w-full md:w-1/3 space-y-4 mt-6 md:mt-0">
+      <div className="w-full lg:w-1/3 space-y-4 mt-6 lg:mt-0">
         <Input
           label="Featured Image :"
           type="file"
