@@ -4,6 +4,7 @@ import { login } from "../store/authSlice";
 import { Button, Input } from "./index.js";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
+import authService from "../appwrite/auth.js";
 
 function Signup() {
   const navigate = useNavigate();
